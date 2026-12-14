@@ -135,7 +135,7 @@ question from then on. If no launcher is installed, the page offers the store's 
   `GameSaleCheck_botToken`, …), never in the file. An export of the actions carries no secrets.
 - What the actions remember (message ids, what was new when): the global variables `checkFreeGames` and
   `checkGameSales`.
-- What you changed about the window itself (theme, renamed or moved fields): `GameCheck\uiframework.layout.json`.
+- What you changed about the window itself (theme, renamed or moved fields): `GameCheck\UIFramework\uiframework.layout.json`.
   It survives every import.
 - The window: `UIFramework\lib\<version>\UIFramework.dll` in the Streamer.bot folder. It checks for a newer
   version when the window opens and asks before it downloads one.
