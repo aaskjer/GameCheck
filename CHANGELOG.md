@@ -2,6 +2,18 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.1.2] - 2026-12-14
+
+### Changed
+
+- The settings action is 1.0.0, the host block UIFramework 3.0.1's. The window offers UIFramework 3.0.1 on its next
+  open. Nothing in your settings changes.
+- **The window's layout file has moved.** `uiframework.layout.json`, which keeps the theme and your layout of the
+  window, lies in the folder `UIFramework` next to `GameCheck-Settings.json` now. The window moves it there by
+  itself.
+
+To update, import the new version over the old one.
+
 ## [2.1.1] - 2026-11-25
 
 ### Fixed
