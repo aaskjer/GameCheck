@@ -2,6 +2,21 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.2.0] - 2026-12-15
+
+### Added
+
+- **Clean links.** A link that a source hands on wrapped in an affiliate redirect or loaded with tracking
+  parameters is posted as the plain store link:
+  `https://www.dpbolvw.net/click-6305441-15456889?url=https%3A%2F%2Fwww.gog.com%2Fen%2Fgame%2Fchicken_shoot_xmas_edition`
+  becomes `https://www.gog.com/en/game/chicken_shoot_xmas_edition`. Both actions take out every redirect that
+  carries its target in the link itself, nested ones too, and drop tracking parameters such as `utm_…`, `gclid`,
+  `fbclid`, `ref`, Steam's `snr` and GOG's `pp`. A link that hides its target, like `itad.link/…` or
+  `gamerpower.com/open/…`, stays as it is: nothing is looked up online. A Steam or Epic link that came wrapped
+  now opens in the launcher too while *Open … in their launcher* is on.
+
+To update, import the new version over the old one. The messages get the clean links on the next check.
+
 ## [2.1.2] - 2026-12-14
 
 ### Changed
