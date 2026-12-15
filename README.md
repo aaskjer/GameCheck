@@ -51,8 +51,8 @@ starts or ends, and leave the messages alone when nothing changed.
 - 🔒 **Exports without secrets.** Bot token, webhook URL and IsThereAnyDeal key can live in persisted global variables.
 - 🎮 **Straight into the launcher.** Optionally, Steam and Epic games open in Steam or the Epic Games Launcher instead
   of the browser.
-- 🧹 **Clean links.** Affiliate redirects and tracking parameters are taken out of the links, so every entry links
-  straight to the store page.
+- 🧹 **Links without tracking.** Tracking parameters and click trackers are taken out of the links. Affiliate links
+  stay: they pay for the free APIs of IsThereAnyDeal and GamerPower. On by default, switchable.
 - 🪟 **A settings window.** Everything is set in one window, built with
   [UIFramework](https://github.com/aaskjer/UIFramework-Streamer.bot) like the windows of the Chat Games: a search
   over every setting, a header that says how each action posts, a layout you can rearrange. The older Set Argument
