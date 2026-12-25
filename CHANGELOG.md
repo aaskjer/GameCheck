@@ -2,6 +2,26 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.3.0] - 2026-12-25
+
+### Added
+
+- **The full game's release date, next to the demo's.** *Show the full game's release date too*, on the **Free
+  games** page and off by default, adds 🎮 with the date the full game came or comes out. Where a store only knows
+  the month or the year, that is what is shown. With Set Arguments, the setting is `showReleaseDate`
+  (`True`/`False`).
+
+### Changed
+
+- **The date in the demos message is the demo's own**, marked 🧪. Until now it was the full game's (🗓️), and
+  only for Nintendo. Steam's demos show their date at once. Nintendo gives none, so Free Game Check notes when a
+  demo first shows up in the eShop: Nintendo demos that are already there stay without a date.
+- *Demos up to … days old* goes by that date for Nintendo as well, so a new demo of an older game is listed too.
+  For a Nintendo demo without a date the game still counts: just out, or still to come.
+- A Nintendo demo that appears while Streamer.bot was off for more than 7 days gets no date.
+
+To update, import the new version over the old one.
+
 ## [2.2.0] - 2026-12-15
 
 ### Added
