@@ -2,6 +2,40 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.3.0] - 2026-12-25
+
+### Added
+
+- **The full game's release date, next to the demo's.** *Show the full game's release date too*, on the **Free
+  games** page and off by default, adds 🎮 with the date the full game came or comes out. Where a store only knows
+  the month or the year, that is what is shown. With Set Arguments, the setting is `showReleaseDate`
+  (`True`/`False`).
+
+### Changed
+
+- **The date in the demos message is the demo's own**, marked 🧪. Until now it was the full game's (🗓️), and
+  only for Nintendo. Steam's demos show their date at once. Nintendo gives none, so Free Game Check notes when a
+  demo first shows up in the eShop: Nintendo demos that are already there stay without a date.
+- *Demos up to … days old* goes by that date for Nintendo as well, so a new demo of an older game is listed too.
+  For a Nintendo demo without a date the game still counts: just out, or still to come.
+- A Nintendo demo that appears while Streamer.bot was off for more than 7 days gets no date.
+
+To update, import the new version over the old one.
+
+## [2.2.0] - 2026-12-15
+
+### Added
+
+- **Links without tracking.** *Take the tracking out of the links*, on the **Free games** and the **Sales** page
+  and on by default, posts every link without what only counts the click: parameters such as `utm_…`, `gclid`,
+  `fbclid` or Steam's `snr` are dropped, and a click tracker that carries its target in the link
+  (`google.com/url?q=…`, `l.facebook.com/l.php?u=…`, Steam's link filter) is replaced by its target.
+  Affiliate links and their parameters stay as the sources give them (`itad.link/…`, `dpbolvw.net/click-…`,
+  GOG's `pp`, Humble's `partner`, `ref`): they are how IsThereAnyDeal and GamerPower pay for their free APIs.
+  Nothing is looked up online. Set up with Set Arguments, the setting is `cleanLinks` (`True`/`False`).
+
+To update, import the new version over the old one. The messages get the cleaned links on the next check.
+
 ## [2.1.2] - 2026-12-14
 
 ### Changed

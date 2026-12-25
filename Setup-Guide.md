@@ -126,6 +126,15 @@ opens web links, so the link goes through a small page on [aaskjer.github.io](ht
 hands it on. The first time, your browser asks whether it may open Steam or Epic; tick *Always allow* to skip the
 question from then on. If no launcher is installed, the page offers the store's web page instead.
 
+## Links without tracking
+
+*Take the tracking out of the links* (on **Free games** and on **Sales**, on by default) posts the links without
+what only counts the click. Parameters such as `utm_source`, `gclid`, `fbclid` or Steam's `snr` are dropped, and a
+click tracker that carries its target in the link (`google.com/url?q=…`, `l.facebook.com/l.php?u=…`, Steam's link
+filter) is replaced by its target. Affiliate links and their parameters stay as the sources give them
+(`itad.link/…`, `dpbolvw.net/click-…`, GOG's `pp`, Humble's `partner`, `ref`): they are how IsThereAnyDeal and
+GamerPower pay for their free APIs. Nothing is looked up online. With Set Arguments, the setting is `cleanLinks`.
+
 ## Where things are kept
 
 - The settings: `GameCheck\GameCheck-Settings.json` in the Streamer.bot folder, written only by the window, with
