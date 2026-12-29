@@ -102,11 +102,12 @@ The header says how each action posts with what the window holds: `Free: bot`, `
 `off` while every topic of an action is switched off.
 
 The page **Alerts** is optional. It has a tab for the free games and one for the sales, each with a
-[wishlist](#wishlist), the [roles to ping](#ping-a-role) and an [action to start](#start-your-own-action).
+[wishlist](#wishlist), the [roles to ping](#ping-a-role) and an [action to start](#start-your-own-action). For more
+than one action there are [custom triggers](#custom-triggers).
 
 <p align="center"><img alt="The tab Sales on the Alerts page of the settings window" src="Assets/screenshots/alerts-sales-dark.png" width="460"></p>
 
-`Ctrl+1` … `Ctrl+8` switch pages, `Ctrl+S` saves, and `Ctrl+F` searches all settings, by their label or their key
+`Ctrl+1` … `Ctrl+9` switch pages, `Ctrl+S` saves, and `Ctrl+F` searches all settings, by their label or their key
 (`minDiscount` finds *Min. discount*). The pen in the footer lets you rename, move and hide fields and pages.
 
 <p align="center"><img alt="The Status page of the settings window" src="Assets/screenshots/status-dark.png" width="460"></p>
@@ -171,7 +172,34 @@ The names are the same on purpose: one action can serve both tabs. `%gameCheckTo
 `wishlist`, which both have, `%gameCheckPrice%` is empty when the start comes from the tab *Free games*.
 
 For a line in your Twitch chat, give the action a `Send Message to Channel` sub-action with a text like
-`New for free: %gameCheckTitle% (%gameCheckStore%) %gameCheckUrl%`.
+`New for free: %gameCheckTitle% (%gameCheckStore%) %gameCheckUrl%`. The action needs no trigger of its own.
+
+## Custom triggers
+
+*Start an action* starts one action per tab. For more than one, or a different one for each message, give your actions a
+trigger of GameCheck's: open the action, right-click `Triggers` → `Custom` → `GameCheck` → `Free Game Check` or
+`Game Sale Check`. Nothing has to be set in the window.
+
+| Trigger | It fires when |
+|---|---|
+| `GameCheck: New Free Game` | a new free game is listed |
+| `GameCheck: New Free DLC` | a new free DLC or add-on is listed |
+| `GameCheck: New Free Loot` | new free loot is listed: an in-game item, a beta, a gift pack |
+| `GameCheck: New Demo` | a new demo is listed |
+| `GameCheck: Wished Game Free` | something of the wishlist in the tab *Free games* is free |
+| `GameCheck: Sale Started` | a sale event starts |
+| `GameCheck: New Deal` | a new deal is listed among the top deals |
+| `GameCheck: Wished Game At Its Price` | a game of the wishlist in the tab *Sales* is at its price |
+
+- They carry the arguments of the table above.
+- They fire once for every new entry, each trigger at most 10 times per check, and only for messages that are switched
+  on. The first run fires none, except for what is free of the wishlist.
+- A game of a wishlist fires the wishlist's trigger and the one of the message it is in. An action with both triggers
+  runs twice for it.
+- The triggers appear in Streamer.bot once each action has run: after a restart, or after *Check now* on the Status page.
+- The page **Help** of the settings window lists them all, each with a button that fires it with sample values.
+
+<p align="center"><img alt="The Help page of the settings window with the custom triggers" src="Assets/screenshots/help-dark.png" width="460"></p>
 
 ## Wishlist
 

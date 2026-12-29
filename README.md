@@ -50,7 +50,8 @@ pinged for what is new.
   soon 🔥, a deal at its lowest price ever 📉 (with an IsThereAnyDeal key), and a giveaway the store does not offer in
   your country 🚫 (struck through). Optionally the messages are posted anew every few days, all together and in order.
 - 🔔 **Alerts, if you want them.** For each message a role can be pinged when something new comes in, and an action of
-  your own can be started with the game's title, store and link - for your chat, a sound or a scene.
+  your own can be started with the game's title, store and link - for your chat, a sound or a scene. Eight custom
+  triggers in Streamer.bot do the same for any number of actions.
 - ⭐ **Wishlists for games, publishers and studios.** One for sales, with your prices: GameCheck reports what is there,
   in the cheapest store. One for free games: what is free of it is marked, and can ping a role of its own.
 - 🎚️ **Only what you want to see.** Filter out platforms, words in the title, free games below a normal price, and deals

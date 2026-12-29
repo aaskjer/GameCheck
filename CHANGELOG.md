@@ -4,8 +4,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [2.4.0] - 2026-12-29
 
-Eight new options. All of them are off until you use them: without a change in the window, both actions post what they
-posted before.
+Eight new options and eight custom triggers. All of them are off until you use them: without a change in the window, both
+actions post what they posted before.
 
 ### Added
 
@@ -19,6 +19,11 @@ posted before.
   every new entry, with title, store, link, prices and end as arguments (`%gameCheckTitle%`, …) - for a message in the
   chat, a sound or a scene. Each tab lists the arguments its action gets. With Set Arguments: `runAction`,
   `runActionFor`.
+- **Custom triggers for any number of actions.** In Streamer.bot, under Custom → GameCheck, eight triggers fire when
+  something new comes in, with the same arguments: *New Free Game*, *New Free DLC*, *New Free Loot*, *New Demo* and
+  *Wished Game Free* from Free Game Check, *Sale Started*, *New Deal* and *Wished Game At Its Price* from Game Sale
+  Check. They appear once each action has run. The window's new **Help** page lists them, each with a button that fires
+  it with sample values.
 - **Two wishlists, for games, publishers and studios.** Each action has its own on the page **Alerts**. A row is a
   game, or a publisher or studio like *Riot Games* or *FromSoftware*: then all of its games count.
   - *Sales:* what is at its price is posted in a message of its own, each game in the store that sells it cheapest.
