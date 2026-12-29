@@ -35,9 +35,12 @@ GameCheck brings two Streamer.bot actions together:
   items, and 🧪 popular new demos.
 - **Game Sale Check** keeps one embed for 🎉 the store-wide sales running now and coming up (Steam's seasonal sales and
   Fests, Epic's and GOG's sales) and one for 💸 the top deals per store, with price, regular price, discount and end.
+  With a list of the games, publishers and studios you wait for, a third one, ⭐ the wishlist, shows what of it is at
+  your price.
 
-Both run on their own: they check the stores every hour, update the messages on the minute when a giveaway or a sale
-starts or ends, and leave the messages alone when nothing changed.
+Both run on their own: they check the stores every hour and update the same messages in place, on the minute when a
+giveaway or a sale starts or ends. Nothing new is posted, so nobody is notified - unless you want it: a role can be
+pinged for what is new.
 
 ## ✨ Highlights
 
@@ -46,6 +49,12 @@ starts or ends, and leave the messages alone when nothing changed.
 - ✏️ **Edited, not spammed.** Every topic is one message that is edited in place. A new entry is marked 🆕, one that ends
   soon 🔥, a deal at its lowest price ever 📉 (with an IsThereAnyDeal key), and a giveaway the store does not offer in
   your country 🚫 (struck through). Optionally the messages are posted anew every few days, all together and in order.
+- 🔔 **Alerts, if you want them.** For each message a role can be pinged when something new comes in, and an action of
+  your own can be started with the game's title, store and link - for your chat, a sound or a scene.
+- ⭐ **Wishlists for games, publishers and studios.** One for sales, with your prices: GameCheck reports what is there,
+  in the cheapest store. One for free games: what is free of it is marked, and can ping a role of its own.
+- 🎚️ **Only what you want to see.** Filter out platforms, words in the title, free games below a normal price, and deals
+  that are not at their lowest price ever.
 - 🛟 **Outages don't wipe the list.** A store that fails is replaced by its last good answer for up to 24 hours.
 - 🤖 **Bot or webhook.** With a bot the messages can be pinned and older copies cleaned up; a webhook needs no bot at all.
 - 🔒 **Exports without secrets.** Bot token, webhook URL and IsThereAnyDeal key can live in persisted global variables.
