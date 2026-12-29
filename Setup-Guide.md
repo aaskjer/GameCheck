@@ -5,7 +5,7 @@ GameCheck is three Streamer.bot actions:
 | Action | What it does | Script |
 |---|---|---|
 | `Free Game Check` | the free games, DLC, loot and demos messages | `freegamecheck.cs` |
-| `Game Sale Check` | the sale events and top deals messages | `gamesalecheck.cs` |
+| `Game Sale Check` | the sale events, top deals and wishlist messages | `gamesalecheck.cs` |
 | `[CG] - Settings` | the settings window for both | `gamecheck-settings.cs` |
 
 The settings window is built with [UIFramework for streamer.bot](https://github.com/aaskjer/UIFramework-Streamer.bot),
@@ -43,14 +43,17 @@ copies; a webhook needs no bot at all. One bot and one channel for both actions 
 1. Open the [Discord Developer Portal](https://discord.com/developers/applications), click `New Application`, then
    `Bot` → `Reset Token` and copy the token.
 2. Under `OAuth2` → `URL Generator` tick `bot`, then the permissions `View Channels`, `Send Messages`, `Embed Links`
-   and `Read Message History`, plus `Pin Messages` if the messages should be pinned. Open the generated URL and
-   invite the bot to your server.
+   and `Read Message History`, plus `Pin Messages` if the messages should be pinned and `Mention @everyone, @here
+   and All Roles` if it should [ping a role](#ping-a-role). Open the generated URL and invite the bot to your server.
 3. In Discord, switch on `User Settings` → `Advanced` → `Developer Mode`, right-click the channel and choose
    `Copy Channel ID`.
 
 **Webhook**
 
 In the channel's settings: `Integrations` → `Webhooks` → `New Webhook` → `Copy Webhook URL`.
+
+**Changing from one to the other later:** a bot cannot edit what a webhook posted, and the other way round. The next
+check posts new messages; delete the old ones by hand. The **Log** page names them.
 
 ## 2. The two actions (by hand)
 
@@ -86,17 +89,24 @@ that action by its name, so the name has to be exactly `Free Game Check`.
 
 1. **Discord:** bot token and channel ID, or a webhook URL. With *Both actions use the same bot and channel*
    switched on, one set of fields serves both.
-2. **Free games** and **Sales:** what is posted, your country, the platforms to leave out, the colours. An
+2. **Free games** and **Sales:** each has three tabs. **What to post** holds the messages and their sources, **Filter**
+   the games, deals, platforms and stores you do not want to see, **Look** the marks, links, headings and colours.
+   Pick your country, too: on *Free games* under **Filter**, on *Sales* under **What to post**. An
    [IsThereAnyDeal API key](https://isthereanydeal.com/apps/my/) is optional and adds more shops.
 3. **Schedule:** how often the stores are read (every 60 minutes unless you change it) and whether the messages
-   are posted anew every few days.
+   are posted anew every few days, and at what time of day.
 4. `Save`, then open **Status** and click `Check now` for each action, or restart Streamer.bot. The messages appear in
    the channel within a minute.
 
 The header says how each action posts with what the window holds: `Free: bot`, `Sales: webhook`, `not set up`, or
 `off` while every topic of an action is switched off.
 
-`Ctrl+1` … `Ctrl+7` switch pages, `Ctrl+S` saves, and `Ctrl+F` searches all settings, by their label or their key
+The page **Alerts** is optional. It has a tab for the free games and one for the sales, each with a
+[wishlist](#wishlist), the [roles to ping](#ping-a-role) and an [action to start](#start-your-own-action).
+
+<p align="center"><img alt="The tab Sales on the Alerts page of the settings window" src="Assets/screenshots/alerts-sales-dark.png" width="460"></p>
+
+`Ctrl+1` … `Ctrl+8` switch pages, `Ctrl+S` saves, and `Ctrl+F` searches all settings, by their label or their key
 (`minDiscount` finds *Min. discount*). The pen in the footer lets you rename, move and hide fields and pages.
 
 <p align="center"><img alt="The Status page of the settings window" src="Assets/screenshots/status-dark.png" width="460"></p>
@@ -118,6 +128,82 @@ sub-action, run the action once more, open the window again and set the value th
 old values over by itself, so note them before you remove the sub-actions. A timer trigger left over from older
 versions can go too; the actions plan their own runs once `Streamer.bot Started` is their trigger.
 
+## Ping a role
+
+GameCheck edits its messages, and Discord notifies nobody of an edit. With a role on the page **Alerts**, an extra
+message names what is new and pings that role - once for every new entry. The first run pings nobody, and neither does
+posting the messages anew.
+
+1. In Discord, switch on the `Developer Mode` (see [Discord](#1-discord)), open `Server Settings` → `Roles`,
+   right-click the role and choose `Copy Role ID`.
+2. Paste the ID into the field of the message it is for. `everyone` and `here` work too, and several can be separated
+   by commas.
+3. With a bot: give it the permission `Mention @everyone, @here and All Roles`, or switch on `Allow anyone to @mention
+   this role` in the role's settings. Without either, the message appears but notifies nobody.
+
+*Delete these messages after … hours* takes the extra messages out of the channel again. For **Sale events** the role
+is pinged when a sale starts, for the **wishlist** when a game of it reaches its price or is given away. The top deals
+change often: with a role there, expect several pings a day. The wishlist of the free games is the one exception to
+the first run: what is free of it when you add it is news, and is pinged.
+
+## Start your own action
+
+*Start an action* on the page **Alerts** starts one of your Streamer.bot actions for every new entry of the messages
+ticked below it, one after the other and at most 10 per check. Each tab has an action of its own, and it gets these
+arguments:
+
+| Argument | Tab *Free games* | Tab *Sales* |
+|---|---|---|
+| `%gameCheckTitle%` | the title | the game, or the name of the sale |
+| `%gameCheckStore%` | the store or platform | the store |
+| `%gameCheckUrl%` | the link, as in the message without the launcher page | the same, empty for a sale without a page |
+| `%gameCheckPrice%` | always empty | what it costs now, empty for a sale event |
+| `%gameCheckRegularPrice%` | what it costs otherwise, empty when that is not known | what it costs without the discount, empty for a sale event |
+| `%gameCheckDiscount%` | always empty | the discount in percent, a number, empty for a sale event |
+| `%gameCheckEnds%` | when it ends, like `2027-01-07 17:00`, empty when that is not known | the same |
+| `%gameCheckTopic%` | `games`, `dlc`, `loot`, `demos` or `wishlist` | `events`, `deals` or `wishlist` |
+| `%gameCheckNumber%`, `%gameCheckCount%` | which start this is, and how many there are | the same |
+
+With *Wishlist* ticked, the games of the wishlist come first, and each starts the action once, as `wishlist` - not once
+more for the message it is in.
+
+The names are the same on purpose: one action can serve both tabs. `%gameCheckTopic%` says what it was started for; for
+`wishlist`, which both have, `%gameCheckPrice%` is empty when the start comes from the tab *Free games*.
+
+For a line in your Twitch chat, give the action a `Send Message to Channel` sub-action with a text like
+`New for free: %gameCheckTitle% (%gameCheckStore%) %gameCheckUrl%`.
+
+## Wishlist
+
+Each action has its own, on the page **Alerts**. A row is a game - the title as the store writes it, upper or lower
+case - or a publisher or studio, like `Riot Games` or `FromSoftware`: then every game of theirs counts. Endings like
+*Inc.* or *Entertainment* make no difference.
+
+**Sales.** Next to the name stands what it may cost, in the currency of your country. With 0 any discount counts. What
+is at its price is posted in a message of its own, each game in the store that sells it cheapest; the message appears
+with the first one. For a publisher or studio the price goes for each of its games, but a game that has a row of its
+own follows that one. The games you named come first in the message, then those of the publishers and studios in turn.
+
+- With an [IsThereAnyDeal API key](https://isthereanydeal.com/apps/my/) the prices of all its shops are compared, for a
+  publisher or studio for its best-selling games on Steam. Without one, GameCheck looks the games up on Steam.
+- In both cases it also asks Steam, GOG and Nintendo's eShop what they have on sale of a publisher or studio. Epic
+  Games has no search: there only what stands on the store's front page is found.
+- Riot Games' own games, like *League of Legends*, are free and never on sale. What is found are the games of its label
+  Riot Forge.
+- At most 10 publishers and studios are followed. What Steam has on sale of them is read every 3 hours. With many new
+  names at once, some follow with the next check.
+- The **Status** page names what was taken for a publisher or studio (*Companies*) and what no store knows
+  (*Not found*). Stores and words you filter out are left out here as well.
+
+**Free games.** Here the list has no message of its own: what is free of it is marked ⭐ in the message it is in, and
+pings its role or starts your action if you set one. A game named here is posted even if *Words in the title* or *Free
+games worth at least* would leave it out; one of a named publisher or studio only gets past the latter. Who makes a
+game is looked up on Steam, so a studio that has nothing there is found only where the source names it, or for the best
+known games, like Riot's. Only the messages that are switched on count: in-game items are *Free loot*.
+
+As a Set Argument in each action: `wishlist` = `Hades = 10; Elden Ring = 30; Riot Games`, for the free games without
+the prices.
+
 ## Open in the launcher
 
 *Open Steam and Epic games in their launcher* (on **Free games**) and *Open Steam and Epic deals in their launcher*
@@ -125,6 +211,15 @@ versions can go too; the actions plan their own runs once `Streamer.bot Started`
 opens web links, so the link goes through a small page on [aaskjer.github.io](https://aaskjer.github.io/go/) that
 hands it on. The first time, your browser asks whether it may open Steam or Epic; tick *Always allow* to skip the
 question from then on. If no launcher is installed, the page offers the store's web page instead.
+
+## Links without tracking
+
+*Take the tracking out of the links* (on **Free games** and on **Sales**, on by default) posts the links without
+what only counts the click. Parameters such as `utm_source`, `gclid`, `fbclid` or Steam's `snr` are dropped, and a
+click tracker that carries its target in the link (`google.com/url?q=…`, `l.facebook.com/l.php?u=…`, Steam's link
+filter) is replaced by its target. Affiliate links and their parameters stay as the sources give them
+(`itad.link/…`, `dpbolvw.net/click-…`, GOG's `pp`, Humble's `partner`, `ref`): they are how IsThereAnyDeal and
+GamerPower pay for their free APIs. Nothing is looked up online. With Set Arguments, the setting is `cleanLinks`.
 
 ## Where things are kept
 
@@ -145,9 +240,11 @@ question from then on. If no launcher is installed, the page offers the store's 
 - **Nothing is posted:** open the **Log** page of the settings window. It shows the lines both checks wrote into
   Streamer.bot's log, `FreeGames` and `GameSales`: which store failed, or that the bot token or channel is
   missing. In Streamer.bot's own log the same lines start with `[FreeGames]` or `[GameSales]`.
+- **The extra message is there, but nobody was notified:** the bot may not mention that role, see
+  [Ping a role](#ping-a-role).
 - **The script does not compile:** compare its references with the lists above.
 - **The window does not open:** only one window can be open at a time; look in the log for `[GameCheck/Settings]`.
-  GameCheck needs UIFramework 2.3.0 or newer: with an older one installed, the settings action offers the update
+  GameCheck needs UIFramework 2.12.0 or newer: with an older one installed, the settings action offers the update
   instead of opening the window.
 - **"There is no action named 'Free Game Check'":** the settings action did not find the check it asks. Import
   again, or give the action made by hand exactly that name.

@@ -2,6 +2,126 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.4.0] - 2026-12-29
+
+Eight new options. All of them are off until you use them: without a change in the window, both actions post what they
+posted before.
+
+### Added
+
+- **Ping a role when something new comes in.** GameCheck edits its messages, and Discord notifies nobody of an edit.
+  On the new page **Alerts**, each message can have a role: when a new free game, DLC, demo, sale, deal or wished game
+  comes in, an extra message names it and pings that role - once. *Delete these messages after … hours* takes the
+  extra messages out of the channel again. Nothing is pinged on the first run, nor when the messages are posted anew.
+  With Set Arguments: `pingRoleGames`, `pingRoleDlc`, `pingRoleLoot`, `pingRoleDemos`, `pingRoleEvents`,
+  `pingRoleDeals`, `pingRoleWishlist` (both actions), `pingDeleteHours`.
+- **Start an action of your own.** Pick one of your Streamer.bot actions on the page **Alerts**; it is started for
+  every new entry, with title, store, link, prices and end as arguments (`%gameCheckTitle%`, …) - for a message in the
+  chat, a sound or a scene. Each tab lists the arguments its action gets. With Set Arguments: `runAction`,
+  `runActionFor`.
+- **Two wishlists, for games, publishers and studios.** Each action has its own on the page **Alerts**. A row is a
+  game, or a publisher or studio like *Riot Games* or *FromSoftware*: then all of its games count.
+  - *Sales:* what is at its price is posted in a message of its own, each game in the store that sells it cheapest.
+    With an IsThereAnyDeal key all of its shops are compared, without one Steam's prices are used, and what GOG,
+    Nintendo and Epic Games have on sale. The Status page says which names were taken for a publisher or studio, and
+    which no store knows. With Set Arguments: `wishlist` (`Hades = 10; Elden Ring = 30; Riot Games`),
+    `embedColorWishlist`.
+  - *Free games:* what is free of the list is marked ⭐ in its message. A game named there is posted even if a filter
+    would leave it out. With Set Arguments: `wishlist` (`Hades; Riot Games`).
+- **Leave out entries by their title.** *Words in the title* hides what you never want to see, for free games and for
+  deals: whole words, `*` for any letters. With Set Arguments: `hideTitles`.
+- **Only deals at their lowest price ever** (📉), with an IsThereAnyDeal key. With Set Arguments: `onlyLows`.
+- **Only free games worth at least …** A game whose normal price nobody names is still posted. With Set Arguments:
+  `minWorth`.
+- **A time of day for posting anew**, next to *Post anew every … days* on the page **Schedule**. With Set Arguments:
+  `resendTime` (`18:00`).
+- **Headings of your own** for every message, in your language. With Set Arguments: `titleGames`, `titleDlc`,
+  `titleLoot`, `titleDemos`, `titleEvents`, `titleDeals`, `titleWishlist`.
+
+### Changed
+
+- **Tabs in the settings window.** *Free games* and *Sales* are split into **What to post**, **Filter** and **Look**,
+  *Alerts* into **Free games** and **Sales**. What leaves entries out now stands under *Filter unwanted games*,
+  *Filter unwanted platforms*, *Filter unwanted deals* and *Filter unwanted stores*. No setting is lost or changed.
+- The window needs UIFramework 2.12.0 or newer. With an older one installed, the settings action offers the update.
+- *Delete older copies* never touches a message that one of the two actions still edits, also when several messages
+  have the same heading.
+- The settings window opens a little wider (626 x 720), so *Popular new demos* stays beside *Free loot, betas and
+  in-game items* on the page **Free games**. A size you gave the window yourself is kept.
+
+To update, import the new version over the old one, then restart Streamer.bot once or press *Check now* for both
+actions on the Status page.
+
+## [2.3.0] - 2026-12-25
+
+### Added
+
+- **The full game's release date, next to the demo's.** *Show the full game's release date too*, on the **Free
+  games** page and off by default, adds 🎮 with the date the full game came or comes out. Where a store only knows
+  the month or the year, that is what is shown. With Set Arguments, the setting is `showReleaseDate`
+  (`True`/`False`).
+
+### Changed
+
+- **The date in the demos message is the demo's own**, marked 🧪. Until now it was the full game's (🗓️), and
+  only for Nintendo. Steam's demos show their date at once. Nintendo gives none, so Free Game Check notes when a
+  demo first shows up in the eShop: Nintendo demos that are already there stay without a date.
+- *Demos up to … days old* goes by that date for Nintendo as well, so a new demo of an older game is listed too.
+  For a Nintendo demo without a date the game still counts: just out, or still to come.
+- A Nintendo demo that appears while Streamer.bot was off for more than 7 days gets no date.
+- **The Status page says why a topic has no message**: *switched off*, or *no message yet - waiting for something
+  to post*. Before, it said *no message* for both. A topic that is on in the window but was never saved says *off
+  until you save the settings*.
+- **The log names numbers that cannot be used.** A Set Argument that is no number is left out, one outside its limits
+  is cut to the nearest one, both with a warning. Before, that happened without a word.
+- The room in a message is shared by need: no store's list is shortened any more while there is still space.
+
+### Fixed
+
+- **Free loot was never posted.** GamerPower files in-game items (skins, emblems, gift packs, bonus codes) as DLC, so
+  they all went into the message for free DLC and add-ons, and the one for free loot had nothing to show. They are
+  loot now; only what names itself a DLC, an expansion, an add-on or a content pack stays with the DLC. With *Free
+  loot, betas and in-game items* switched off, those items are no longer shown.
+- **Free Game Check stopped checking after the settings window had been open.** Its next planned run answered the
+  window's last request again instead of reading the stores, at times opened the window by itself, or planned the
+  runs after it for another action. It now always runs, and plans, for itself.
+- **GOG's seasonal sales were missing.** The Winter Sale is linked on GOG's home page by an address of its own, not
+  as a promo, and was not recognised.
+- **After changing from a webhook to a bot in the same channel, nothing was updated any more.** Discord does not let a
+  bot edit a webhook's messages. The bot now posts its own, and the log says that the old ones have to be removed by
+  hand.
+- **Entries that disappeared too early.** Prime Gaming offers stay until their last day is over. When all deals of a
+  store end at the same moment, the store is asked again at once, not an hour later. An empty answer about demos no
+  longer clears the list.
+- Epic's sales start and end at the right hour in winter, *December 27 - 31* is read as a range within the month, and
+  a sale that is only *Coming Soon* is not shown as running.
+- A GOG sale that has ended does not come back without an end when GOG takes its page away first.
+- An empty answer of Nintendo's eShop counts as a failure: its last deals stay, and the log says so.
+- When Steam's calendar holds the same sale for two years, the coming one is shown.
+- Prices in Uruguay are shown in pesos, not in dollars. GOG is asked for euros in Bulgaria and for francs in
+  Switzerland.
+- A very long link no longer pushes the entries after it out of the message; its own entry is shown without the link.
+- With topics switched on by Set Arguments only, the window no longer shows free games and free DLC as on when their
+  Set Arguments are missing.
+- A daily resend that was missed by almost a day no longer leads to a second one an hour later.
+
+To update, import the new version over the old one, then restart Streamer.bot once or press *Check now* for both
+actions on the Status page, so they plan their own runs again.
+
+## [2.2.0] - 2026-12-15
+
+### Added
+
+- **Links without tracking.** *Take the tracking out of the links*, on the **Free games** and the **Sales** page
+  and on by default, posts every link without what only counts the click: parameters such as `utm_…`, `gclid`,
+  `fbclid` or Steam's `snr` are dropped, and a click tracker that carries its target in the link
+  (`google.com/url?q=…`, `l.facebook.com/l.php?u=…`, Steam's link filter) is replaced by its target.
+  Affiliate links and their parameters stay as the sources give them (`itad.link/…`, `dpbolvw.net/click-…`,
+  GOG's `pp`, Humble's `partner`, `ref`): they are how IsThereAnyDeal and GamerPower pay for their free APIs.
+  Nothing is looked up online. Set up with Set Arguments, the setting is `cleanLinks` (`True`/`False`).
+
+To update, import the new version over the old one. The messages get the cleaned links on the next check.
+
 ## [2.1.2] - 2026-12-14
 
 ### Changed
