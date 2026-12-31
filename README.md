@@ -55,7 +55,7 @@ pinged for what is new.
 - ⭐ **Wishlists for games, publishers and studios.** One for sales, with your prices: GameCheck reports what is there,
   in the cheapest store. One for free games: what is free of it is marked, and can ping a role of its own.
 - 🎚️ **Only what you want to see.** Filter out platforms, words in the title, free games below a normal price, and deals
-  that are not at their lowest price ever.
+  outside your range of discounts or not at their lowest price ever.
 - 🛟 **Outages don't wipe the list.** A store that fails is replaced by its last good answer for up to 24 hours.
 - 🤖 **Bot or webhook.** With a bot the messages can be pinned and older copies cleaned up; a webhook needs no bot at all.
 - 🔒 **Exports without secrets.** Bot token, webhook URL and IsThereAnyDeal key can live in persisted global variables.

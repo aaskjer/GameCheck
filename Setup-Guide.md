@@ -237,7 +237,8 @@ the prices.
 *Open Steam and Epic games in their launcher* (on **Free games**) and *Open Steam and Epic deals in their launcher*
 (on **Sales**) make the game links open in Steam or the Epic Games Launcher instead of the browser. Discord only
 opens web links, so the link goes through a small page on [aaskjer.github.io](https://aaskjer.github.io/go/) that
-hands it on. The first time, your browser asks whether it may open Steam or Epic; tick *Always allow* to skip the
+hands it on. The link itself starts with `go.twitchsentry.workers.dev`: passed on in a chat, it shows the game's name,
+description and picture. The first time, your browser asks whether it may open Steam or Epic; tick *Always allow* to skip the
 question from then on. If no launcher is installed, the page offers the store's web page instead.
 
 ## Links without tracking
