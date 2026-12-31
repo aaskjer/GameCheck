@@ -2,6 +2,30 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.5.0] - 2026-12-31
+
+### Added
+
+- **A range for the discount.** *Max. discount* stands next to *Min. discount* on the page **Sales**, tab **Filter**:
+  with 50 and 80, only deals from -50% to -80% are posted. The default, 99, sets no upper limit, so nothing changes
+  until you lower it. With Set Arguments: `maxDiscount`.
+- **Bundles on Steam.** *Also bundles on Steam* on the page **Sales** adds the bundles of two games or more that one of
+  Steam's current top sellers on sale is in, marked *Bundle*, with price, discount and end. They stand right behind that
+  game, count towards *Deals per store*, and your filters apply to them as to any other deal. Off until you switch it
+  on. With Set Arguments: `includeBundles`.
+
+### Changed
+
+- *Max. price* stands next to *Deals per store* now, with the two discounts below them.
+- *Sale events* and *Top deals* stand side by side on the page **Sales**, each below the switch of its message (with
+  UIFramework 3.3.0 or newer; an older one shows them one below the other).
+- The settings action is UIFramework's 1.1.0. It says whether an update of UIFramework is a stable release or a
+  pre-release, and offers stable releases only if you want it to.
+- **A preview for the launcher links.** With *Open Steam and Epic games in their launcher* (or *deals*) on, a game's
+  link shows the game's name, description and picture where somebody passes it on, in Discord or another chat. For
+  that the link starts with `go.twitchsentry.workers.dev` now; it opens the game in its launcher as before, and links
+  that are already posted keep working.
+
 ## [2.4.0] - 2026-12-29
 
 Eight new options and eight custom triggers. All of them are off until you use them: without a change in the window, both
